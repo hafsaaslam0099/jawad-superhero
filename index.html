@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Superhero Jawad</title>
+<meta name="description" content="A little app from home for Jawad: we miss you!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1230; --bg2:#141d48; --card:#1b2659; --ink:#f4f6ff; --muted:#b9c2ea;
+    --red:#ff3b5c; --gold:#ffc83d; --sky:#4cc9f0; --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 600px at 50% -10%, #2a3a8f 0%, var(--bg) 60%) fixed, var(--bg);
+    line-height:1.55;overflow-x:hidden}
+  #stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:'Bangers',cursive;letter-spacing:1.5px;font-weight:400;margin:0}
+  h2{font-size:clamp(2rem,6vw,2.8rem);color:var(--gold);text-align:center;margin-bottom:.4rem;text-shadow:3px 3px 0 #000a}
+  .sub{text-align:center;color:var(--muted);margin:0 0 1.6rem}
+  section{padding:56px 0}
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,18,48,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+  nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;white-space:nowrap;background:var(--card)}
+  nav a:hover{background:var(--red)}
+
+  /* hero */
+  .hero{text-align:center;padding:70px 0 40px}
+  .badge{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:80px;
+    background:radial-gradient(circle at 35% 30%, #ff6b84, var(--red) 55%, #a3102b);
+    box-shadow:0 0 0 6px var(--gold),0 0 60px rgba(255,59,92,.6);animation:float 3.5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+  .hero h1{font-size:clamp(3rem,13vw,6.5rem);line-height:1;color:#fff;
+    text-shadow:4px 4px 0 var(--red),8px 8px 0 #000a}
+  .hero .tag{font-family:'Bangers';font-size:clamp(1.3rem,4.5vw,2rem);color:var(--gold);margin:.6rem 0}
+  .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+  .btn{display:inline-block;border:0;cursor:pointer;font:900 1rem 'Nunito';color:#fff;background:var(--red);
+    padding:12px 22px;border-radius:14px;box-shadow:0 5px 0 #a3102b;transition:transform .1s;text-decoration:none}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a3102b}
+  .btn.gold{background:var(--gold);color:#3a2700;box-shadow:0 5px 0 #b98b10}
+  .btn.ghost{background:var(--card);box-shadow:0 5px 0 #0a1030}
+
+  /* counter */
+  .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:0 auto}
+  .tile{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 6px;text-align:center}
+  .tile b{display:block;font-family:'Bangers';font-size:clamp(2rem,8vw,3.6rem);color:#fff;line-height:1}
+  .tile span{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+  .tile.big{grid-column:1/-1;background:linear-gradient(135deg,var(--red),#c41740);border-color:transparent}
+  .tile.big b{font-size:clamp(4rem,18vw,8rem);text-shadow:4px 4px 0 #0005}
+  .tile.big span{color:#ffe3e8;font-size:1rem}
+  .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+  .fact{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;color:var(--muted)}
+  .fact b{color:var(--gold)}
+
+  /* powers */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .power{background:var(--card);border-radius:18px;padding:20px;border:2px solid var(--line);transition:transform .2s,border-color .2s}
+  .power:hover{transform:translateY(-4px) rotate(-.5deg);border-color:var(--gold)}
+  .power .ic{font-size:2.2rem}
+  .power h3{font-size:1.5rem;color:var(--gold);margin:6px 0 4px}
+  .power p{margin:0;color:var(--muted)}
+
+  /* letters */
+  .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .letter{background:#fff8ec;color:#3b2a1a;border-radius:6px 18px 18px 18px;padding:22px;position:relative;box-shadow:0 10px 30px #0006;transform:rotate(-.6deg)}
+  .letter:nth-child(even){transform:rotate(.7deg)}
+  .letter h3{color:var(--red);font-size:1.6rem}
+  .letter .from{font-weight:900;margin-top:10px;text-align:right}
+  .letter.heaven{background:linear-gradient(160deg,#fffbe6,#fdeec0);box-shadow:0 0 40px rgba(255,200,61,.45)}
+  .letter.heaven h3{color:#b07a00}
+
+  /* hug */
+  .hug{text-align:center}
+  .hug .btn{font-size:1.3rem;padding:18px 34px}
+  .hugcount{font-family:'Bangers';font-size:2.4rem;color:var(--gold);margin-top:14px}
+
+  /* games */
+  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tabs button{font:800 .95rem 'Nunito';border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;cursor:pointer}
+  .tabs button.on{background:var(--gold);color:#3a2700;border-color:var(--gold)}
+  .game{display:none;background:var(--bg2);border:2px solid var(--line);border-radius:22px;padding:18px;max-width:560px;margin:0 auto}
+  .game.on{display:block}
+  .game h3{font-size:1.8rem;text-align:center;color:#fff}
+  .hint{text-align:center;color:var(--muted);margin:.2rem 0 1rem;font-size:.95rem}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{background:var(--card);padding:6px 12px;border-radius:999px;font-weight:800}
+
+  #catchArea{position:relative;height:380px;border-radius:16px;overflow:hidden;background:linear-gradient(#1b2a6b,#0b1230);touch-action:manipulation;user-select:none}
+  .fall{position:absolute;top:-50px;font-size:38px;cursor:pointer;line-height:1;will-change:transform}
+  .pop{position:absolute;font-weight:900;color:var(--gold);pointer-events:none;animation:pop .7s forwards}
+  @keyframes pop{to{transform:translateY(-40px);opacity:0}}
+  .overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(11,18,48,.75);padding:16px}
+
+  #memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .card{aspect-ratio:1;border-radius:12px;border:0;cursor:pointer;font-size:clamp(1.6rem,8vw,2.4rem);
+    background:linear-gradient(135deg,var(--red),#a3102b);color:transparent;transition:transform .25s,background .25s}
+  .card.up,.card.done{background:#fff;color:inherit;transform:rotateY(180deg)}
+  .card.done{background:#d6ffe4}
+  .card span{display:inline-block;transform:rotateY(180deg);opacity:0;transition:opacity .15s}
+  .card.up span,.card.done span{opacity:1}
+
+  #ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}
+  #ttt button{aspect-ratio:1;font-size:2.6rem;border:0;border-radius:14px;background:var(--card);cursor:pointer;color:#fff}
+  #ttt button.win{background:var(--gold)}
+  select{font:700 .95rem 'Nunito';padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+  .status{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.8em;margin:12px 0}
+
+  footer{text-align:center;padding:40px 16px 60px;color:var(--muted)}
+  footer .h{font-family:'Bangers';font-size:1.8rem;color:var(--gold)}
+  .heart{position:fixed;pointer-events:none;z-index:50;font-size:28px;animation:up 1.6s ease-out forwards}
+  @keyframes up{to{transform:translate(var(--dx),-260px) scale(1.4);opacity:0}}
+  @media (max-width:520px){.counter{grid-template-columns:repeat(2,1fr)} #catchArea{height:340px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<nav><div class="wrap">
+  <a href="#home">🏠 Home</a><a href="#days">⏳ Days</a><a href="#powers">⚡ Superpowers</a>
+  <a href="#letters">💌 Letters</a><a href="#hug">🤗 Hug</a><a href="#games">🎮 Games</a>
+</div></nav>
+
+<header class="hero wrap" id="home">
+  <div class="badge">🦸‍♂️</div>
+  <h1>JAWAD</h1>
+  <div class="tag">Our Real-Life Superhero</div>
+  <p>You flew all the way to the USA, but your cape is still hanging in our hearts.
+     This little app is from home: from Hafsa, Sana, Mom, and Dad watching from above. <b>We miss you so, so much!</b></p>
+  <p style="margin-top:22px"><a class="btn" href="#days">See how long we've missed you ↓</a></p>
+</header>
+
+<section id="days"><div class="wrap">
+  <h2>Days Since You Flew Away ✈️</h2>
+  <p class="sub">Since <b>4 August 2024</b>. Every second counts!</p>
+  <div class="counter">
+    <div class="tile big"><b id="cDays">0</b><span>days without our superhero</span></div>
+    <div class="tile"><b id="cHours">0</b><span>hours</span></div>
+    <div class="tile"><b id="cMins">0</b><span>minutes</span></div>
+    <div class="tile"><b id="cSecs">0</b><span>seconds</span></div>
+    <div class="tile"><b id="cWeeks">0</b><span>weeks</span></div>
+  </div>
+  <div class="facts">
+    <span class="fact">That's about <b id="fMonths">0</b> months</span>
+    <span class="fact"><b id="fHugs">0</b> missed hugs (3 a day!)</span>
+    <span class="fact"><b id="fHeart">0</b> heartbeats missing you</span>
+  </div>
+</div></section>
+
+<section id="powers"><div class="wrap">
+  <h2>Jawad's Superpowers ⚡</h2>
+  <p class="sub">Every superhero has powers. These are his.</p>
+  <div class="grid">
+    <div class="power"><div class="ic">🛡️</div><h3>Super Protector</h3><p>He has always looked after his family. With Jawad around, we feel safe.</p></div>
+    <div class="power"><div class="ic">💖</div><h3>Heart of Gold</h3><p>Kind, caring and generous. He always thinks of others first.</p></div>
+    <div class="power"><div class="ic">😂</div><h3>Laugh Blaster</h3><p>One joke from him and the whole house is laughing. The house is too quiet without it.</p></div>
+    <div class="power"><div class="ic">🧠</div><h3>Mega Brain</h3><p>Smart, hardworking, and brave enough to chase his dreams across the world.</p></div>
+    <div class="power"><div class="ic">🦁</div><h3>Lion Courage</h3><p>Starting a new life far from home takes real courage, and he has plenty of it.</p></div>
+    <div class="power"><div class="ic">🌟</div><h3>Pride of the Family</h3><p>He makes Mom smile, his sisters proud, and Dad proud from up above.</p></div>
+    <div class="power"><div class="ic">🤝</div><h3>Best Big Brother</h3><p>Advice-giver, secret-keeper, and the best big brother anyone could have.</p></div>
+    <div class="power"><div class="ic">🌍</div><h3>Distance Defier</h3><p>Thousands of miles away, and he's still the closest one to our hearts.</p></div>
+  </div>
+</div></section>
+
+<section id="letters"><div class="wrap">
+  <h2>Letters From Home 💌</h2>
+  <p class="sub">A few words from the people who love you most.</p>
+  <div class="letters">
+    <div class="letter">
+      <h3>Dear Bhai,</h3>
+      <p>I made this whole app just for you because I miss you SO much! The house feels empty without you teasing me.
+         You're my superhero and my best friend. Now play my games and don't let me win easily! 😜</p>
+      <div class="from">— Hafsa 💕</div>
+    </div>
+    <div class="letter">
+      <h3>My dear son,</h3>
+      <p>Every day I pray for you. Eat well, sleep on time, and take care of yourself. I am so proud of the man you've become.
+         My heart is with you wherever you are.</p>
+      <div class="from">— Mom 🤲</div>
+    </div>
+    <div class="letter">
+      <h3>Hey Bhai!</h3>
+      <p>Nobody fights with me over the remote anymore and honestly it's boring. Come back soon so I can win again!
+         Miss you loads, superhero.</p>
+      <div class="from">— Sana 🌸</div>
+    </div>
+    <div class="letter heaven">
+      <h3>From Above ✨</h3>
+      <p>Dad is watching you from heaven, son, and he is smiling. Every step you take, every dream you chase,
+         he is proud of you. Look up at the brightest star tonight. That's him, saying <i>"well done, my son."</i></p>
+      <div class="from">— With love, Dad 🌙</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="hug" class="hug"><div class="wrap">
+  <h2>Send a Hug Across the Ocean 🤗</h2>
+  <p class="sub">Tap the button. Every tap is a hug from home!</p>
+  <button class="btn" id="hugBtn">🤗 Send Jawad a Hug</button>
+  <div class="hugcount"><span id="hugN">0</span> hugs sent</div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>Game Zone 🎮</h2>
+  <p class="sub">Play with Hafsa, Sana and Mom! Beat our scores, superhero.</p>
+  <div class="tabs">
+    <button data-g="gCatch" class="on">❤️ Catch the Love</button>
+    <button data-g="gMem">🧠 Memory Match</button>
+    <button data-g="gTtt">❌⭕ Tic-Tac-Toe</button>
+  </div>
+
+  <!-- Catch -->
+  <div class="game on" id="gCatch">
+    <h3>Catch the Love</h3>
+    <p class="hint">Tap the falling hearts and stars sent from home. Avoid the 💔! 30 seconds.</p>
+    <div class="row"><span class="pill">Score: <span id="cScore">0</span></span><span class="pill">⏱ <span id="cTime">30</span>s</span><span class="pill">Best: <span id="cBest">0</span></span></div>
+    <div id="catchArea">
+      <div class="overlay" id="catchOverlay"><div><p style="font-size:1.1rem;margin-top:0">❤️ = 1 &nbsp; ⭐ = 3 &nbsp; 🦸 = 5 &nbsp; 💔 = −3</p><button class="btn gold" id="catchStart">Start!</button></div></div>
+    </div>
+  </div>
+
+  <!-- Memory -->
+  <div class="game" id="gMem">
+    <h3>Memory Match</h3>
+    <p class="hint">Find all the matching pairs in as few moves as you can.</p>
+    <div class="row"><span class="pill">Moves: <span id="mMoves">0</span></span><span class="pill">Best: <span id="mBest">–</span></span><button class="btn ghost" id="mReset">↻ New game</button></div>
+    <div id="memGrid"></div>
+    <div class="status" id="mStatus"></div>
+  </div>
+
+  <!-- Tic tac toe -->
+  <div class="game" id="gTtt">
+    <h3>Jawad vs Family</h3>
+    <p class="hint">Jawad is 🦸. Pick who you're playing against: pass the phone around, or play the family bot!</p>
+    <div class="row" style="justify-content:center">
+      <select id="tOpp">
+        <option value="Hafsa|🌷">Hafsa 🌷</option>
+        <option value="Sana|🌸">Sana 🌸</option>
+        <option value="Mom|💐">Mom 💐</option>
+      </select>
+      <select id="tMode">
+        <option value="bot">vs Bot</option>
+        <option value="pvp">Same phone (2 players)</option>
+      </select>
+      <button class="btn ghost" id="tReset">↻ Restart</button>
+    </div>
+    <div class="status" id="tStatus"></div>
+    <div id="ttt"></div>
+    <p class="hint" style="margin-top:14px">Score: Jawad <b id="tJ">0</b> · <span id="tOName">Hafsa</span> <b id="tO">0</b> · Draws <b id="tD">0</b></p>
+  </div>
+</div></section>
+
+<footer>
+  <div class="h">Come home soon, superhero! 🦸‍♂️❤️</div>
+  <p>Made with endless love by Hafsa, for her big brother Jawad.</p>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  /* ---------- starfield (one extra-bright star for Dad) ---------- */
+  const cv = $('stars'), cx = cv.getContext('2d');
+  let stars = [];
+  function sizeStars(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    stars = Array.from({length: Math.round(innerWidth*innerHeight/6000)}, () => ({
+      x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.4+.2, p: Math.random()*6.28
+    }));
+  }
+  function drawStars(t){
+    cx.clearRect(0,0,cv.width,cv.height);
+    for(const s of stars){
+      cx.globalAlpha = .35 + .65*Math.abs(Math.sin(t/1400 + s.p));
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.28); cx.fill();
+    }
+    // Dad's star
+    const dx = cv.width*.85, dy = cv.height*.12, g = 1 + .25*Math.sin(t/700);
+    cx.globalAlpha = 1;
+    const grd = cx.createRadialGradient(dx,dy,0,dx,dy,26*g);
+    grd.addColorStop(0,'rgba(255,240,180,1)'); grd.addColorStop(1,'rgba(255,200,61,0)');
+    cx.fillStyle = grd; cx.beginPath(); cx.arc(dx,dy,26*g,0,6.28); cx.fill();
+    requestAnimationFrame(drawStars);
+  }
+  addEventListener('resize', sizeStars); sizeStars(); requestAnimationFrame(drawStars);
+
+  /* ---------- days counter ---------- */
+  const left = new Date(2024, 7, 4, 0, 0, 0); // 4 Aug 2024
+  const fmt = n => n.toLocaleString();
+  function tick(){
+    const ms = Math.max(0, Date.now() - left.getTime());
+    const s = Math.floor(ms/1000), days = Math.floor(s/86400);
+    $('cDays').textContent = fmt(days);
+    $('cHours').textContent = Math.floor(s%86400/3600);
+    $('cMins').textContent = Math.floor(s%3600/60);
+    $('cSecs').textContent = s%60;
+    $('cWeeks').textContent = fmt(Math.floor(days/7));
+    $('fMonths').textContent = (days/30.44).toFixed(1);
+    $('fHugs').textContent = fmt(days*3);
+    $('fHeart').textContent = fmt(Math.floor(s*1.2));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- floating hearts ---------- */
+  function burst(x, y, n = 8, set = ['❤️','💖','💕','🤗','⭐']){
+    for(let i=0;i<n;i++){
+      const h = document.createElement('div');
+      h.className = 'heart'; h.textContent = set[Math.floor(Math.random()*set.length)];
+      h.style.left = (x-14)+'px'; h.style.top = (y-14)+'px';
+      h.style.setProperty('--dx', (Math.random()*200-100)+'px');
+      h.style.animationDelay = (i*40)+'ms';
+      document.body.appendChild(h); setTimeout(() => h.remove(), 2000);
+    }
+  }
+
+  /* ---------- hug button ---------- */
+  let hugs = store.get('hugs', 0); $('hugN').textContent = fmt(hugs);
+  $('hugBtn').addEventListener('click', e => {
+    hugs++; store.set('hugs', hugs); $('hugN').textContent = fmt(hugs);
+    burst(e.clientX || innerWidth/2, e.clientY || innerHeight/2, 10);
+  });
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.game').forEach(g => g.classList.toggle('on', g.id === b.dataset.g));
+  }));
+
+  /* ---------- Game 1: Catch the Love ---------- */
+  const area = $('catchArea'), items = [
+    {e:'❤️', v:1, w:55}, {e:'⭐', v:3, w:20}, {e:'🦸', v:5, w:8}, {e:'💔', v:-3, w:17}
+  ];
+  let cScore = 0, cTime = 30, cRun = false, cTimers = [], cBest = store.get('catchBest', 0);
+  $('cBest').textContent = cBest;
+  function pick(){ let r = Math.random()*100; for(const it of items){ if((r -= it.w) < 0) return it; } return items[0]; }
+  function spawn(){
+    if(!cRun) return;
+    const it = pick(), el = document.createElement('div');
+    el.className = 'fall'; el.textContent = it.e;
+    const W = area.clientWidth, H = area.clientHeight;
+    el.style.left = Math.random()*(W-44) + 'px';
+    area.appendChild(el);
+    const dur = 2600 - Math.min(1400, (30-cTime)*45) + Math.random()*600;
+    const anim = el.animate([{transform:'translateY(0)'},{transform:`translateY(${H+70}px)`}], {duration:dur, easing:'linear'});
+    anim.onfinish = () => el.remove();
+    const hit = ev => {
+      ev.preventDefault(); if(!cRun) return;
+      cScore += it.v; $('cScore').textContent = cScore;
+      const r = area.getBoundingClientRect(), b = el.getBoundingClientRect();
+      const p = document.createElement('div'); p.className = 'pop';
+      p.textContent = (it.v > 0 ? '+' : '') + it.v; p.style.color = it.v < 0 ? '#ff6b84' : '';
+      p.style.left = (b.left - r.left + 10) + 'px'; p.style.top = (b.top - r.top) + 'px';
+      area.appendChild(p); setTimeout(() => p.remove(), 700);
+      el.remove();
+    };
+    el.addEventListener('pointerdown', hit);
+    cTimers.push(setTimeout(spawn, Math.max(260, 650 - (30-cTime)*12)));
+  }
+  function endCatch(){
+    cRun = false; cTimers.forEach(clearTimeout); cTimers = [];
+    area.querySelectorAll('.fall').forEach(e => e.remove());
+    let msg = cScore >= 40 ? 'SUPERHERO LEVEL! 🦸‍♂️' : cScore >= 20 ? 'So much love caught! 💖' : 'Nice try, Bhai! Again? 😄';
+    if(cScore > cBest){ cBest = cScore; store.set('catchBest', cBest); $('cBest').textContent = cBest; msg = '🏆 NEW BEST! ' + msg; }
+    const o = document.createElement('div'); o.className = 'overlay';
+    o.innerHTML = `<div><h3 style="font-size:2rem">You caught ${cScore} points!</h3><p>${msg}</p><button class="btn gold">Play again</button></div>`;
+    o.querySelector('button').onclick = () => { o.remove(); startCatch(); };
+    area.appendChild(o);
+  }
+  function startCatch(){
+    $('catchOverlay')?.remove();
+    cScore = 0; cTime = 30; cRun = true;
+    $('cScore').textContent = 0; $('cTime').textContent = 30;
+    spawn();
+    const iv = setInterval(() => {
+      cTime--; $('cTime').textContent = cTime;
+      if(cTime <= 0){ clearInterval(iv); endCatch(); }
+    }, 1000);
+    cTimers.push(iv);
+  }
+  $('catchStart').addEventListener('click', startCatch);
+
+  /* ---------- Game 2: Memory Match ---------- */
+  const faces = ['🦸‍♂️','❤️','✈️','🏠','🌙','⭐','🍕','🎮'];
+  let mFirst = null, mLock = false, mMoves = 0, mDone = 0, mBest = store.get('memBest', null);
+  if(mBest) $('mBest').textContent = mBest;
+  function newMem(){
+    const deck = [...faces, ...faces].sort(() => Math.random() - .5);
+    const g = $('memGrid'); g.innerHTML = '';
+    mFirst = null; mLock = false; mMoves = 0; mDone = 0;
+    $('mMoves').textContent = 0; $('mStatus').textContent = '';
+    deck.forEach(f => {
+      const c = document.createElement('button');
+      c.className = 'card'; c.dataset.f = f; c.innerHTML = `<span>${f}</span>`;
+      c.setAttribute('aria-label', 'hidden card');
+      c.onclick = () => flip(c);
+      g.appendChild(c);
+    });
+  }
+  function flip(c){
+    if(mLock || c === mFirst || c.classList.contains('done')) return;
+    c.classList.add('up');
+    if(!mFirst){ mFirst = c; return; }
+    mMoves++; $('mMoves').textContent = mMoves;
+    if(mFirst.dataset.f === c.dataset.f){
+      mFirst.classList.add('done'); c.classList.add('done'); mFirst = null; mDone++;
+      if(mDone === faces.length){
+        let msg = `🎉 You matched them all in ${mMoves} moves!`;
+        if(!mBest || mMoves < mBest){ mBest = mMoves; store.set('memBest', mBest); $('mBest').textContent = mBest; msg += ' New best! 🏆'; }
+        $('mStatus').textContent = msg;
+        const r = $('memGrid').getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 14);
+      }
+    } else {
+      mLock = true; const a = mFirst; mFirst = null;
+      setTimeout(() => { a.classList.remove('up'); c.classList.remove('up'); mLock = false; }, 750);
+    }
+  }
+  $('mReset').onclick = newMem; newMem();
+
+  /* ---------- Game 3: Tic-Tac-Toe ---------- */
+  const J = '🦸', lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let board, turn, over, oName, oMark, score = {j:0, o:0, d:0}, starter = J;
+  const tt = $('ttt');
+  for(let i=0;i<9;i++){ const b = document.createElement('button'); b.onclick = () => play(i); tt.appendChild(b); }
+  const cells = [...tt.children];
+  function winner(b){
+    for(const l of lines){ if(b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return l; }
+    return null;
+  }
+  function render(){ cells.forEach((c,i) => c.textContent = board[i] || ''); }
+  function setStatus(){ $('tStatus').textContent = over ? $('tStatus').textContent : (turn === J ? "Jawad's turn 🦸" : `${oName}'s turn ${oMark}`); }
+  function resetT(){
+    [oName, oMark] = $('tOpp').value.split('|');
+    $('tOName').textContent = oName;
+    board = Array(9).fill(null); over = false; turn = starter; starter = starter === J ? oMark : J;
+    cells.forEach(c => c.classList.remove('win'));
+    render(); setStatus();
+    if($('tMode').value === 'bot' && turn !== J) setTimeout(botMove, 450);
+  }
+  function finish(){
+    const w = winner(board);
+    if(w){
+      over = true; w.forEach(i => cells[i].classList.add('win'));
+      const jw = board[w[0]] === J;
+      jw ? score.j++ : score.o++;
+      $('tStatus').textContent = jw ? 'Jawad wins! Superhero power! 🦸‍♂️' : `${oName} wins! ${oMark} Ha ha, Bhai!`;
+    } else if(board.every(Boolean)){
+      over = true; score.d++; $('tStatus').textContent = "It's a draw! Great minds think alike 🤝";
+    }
+    $('tJ').textContent = score.j; $('tO').textContent = score.o; $('tD').textContent = score.d;
+    return over;
+  }
+  function play(i){
+    if(over || board[i]) return;
+    if($('tMode').value === 'bot' && turn !== J) return;
+    board[i] = turn; render();
+    if(finish()) return;
+    turn = turn === J ? oMark : J; setStatus();
+    if($('tMode').value === 'bot' && turn !== J) setTimeout(botMove, 450);
+  }
+  function minimax(b, me){
+    const w = winner(b);
+    if(w) return {s: b[w[0]] === oMark ? 10 : -10};
+    if(b.every(Boolean)) return {s: 0};
+    let best = {s: me === oMark ? -99 : 99, i: -1};
+    for(let i=0;i<9;i++) if(!b[i]){
+      b[i] = me; const r = minimax(b, me === oMark ? J : oMark); b[i] = null;
+      if(me === oMark ? r.s > best.s : r.s < best.s) best = {s: r.s, i};
+    }
+    return best;
+  }
+  function botMove(){
+    if(over) return;
+    const free = board.map((v,i) => v ? -1 : i).filter(i => i >= 0);
+    // A sister-bot that's good but beatable: perfect play 70% of the time
+    const i = Math.random() < .7 ? minimax(board.slice(), oMark).i : free[Math.floor(Math.random()*free.length)];
+    board[i] = oMark; render();
+    if(finish()) return;
+    turn = J; setStatus();
+  }
+  $('tReset').onclick = resetT;
+  $('tOpp').onchange = () => { score = {j:0,o:0,d:0}; ['tJ','tO','tD'].forEach(k => $(k).textContent = 0); starter = J; resetT(); };
+  $('tMode').onchange = $('tOpp').onchange;
+  resetT();
+})();
+</script>
+</body>
+</html>
